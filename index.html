@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitbliss | E-commerce Artesanal Proyecto III</title>
+  <meta name="description" content="Tienda de jabones y productos de belleza artesanales, naturales y hechos a mano.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <!-- Favicon opcional -->
+  <link rel="icon" href="https://placehold.co/32x32/8d6748/fff?text=🌿" type="image/png">
+  <style>
+    /* Estilos adicionales para scroll suave y modales */
+    html { scroll-behavior: smooth; }
+    .modal-bg { background: rgba(0,0,0,0.5); }
+    /* Ocultar scroll en body cuando modal abierto */
+    body.modal-open { overflow: hidden; }
+  </style>
+</head>
+<body class="bg-[#f8f5f0] text-[#3e3e3e] font-sans min-h-screen flex flex-col">
+
+  <!-- HEADER (Sticky) -->
+  <header class="sticky top-0 z-30 bg-[#f8f5f0] shadow-sm">
+    <nav class="max-w-7xl mx-auto flex items-center justify-between px-4 py-2 md:py-3">
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <span class="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-1">
+          <span>Fitbliss</span>
+          <span id="logo-icon" class="inline-block align-middle w-7 h-7 text-[#8d6748]"></span>
+        </span>
+      </div>
+      <!-- Menú de navegación (desktop) -->
+      <ul class="hidden md:flex gap-6 text-lg font-medium">
+        <li><a href="#inicio" class="hover:text-[#8d6748] transition">Inicio</a></li>
+        <li><a href="#nosotros" class="hover:text-[#8d6748] transition">Nosotros</a></li>
+        <li><a href="#catalogo" class="hover:text-[#8d6748] transition">Catálogo</a></li>
+        <li><a href="#faq" class="hover:text-[#8d6748] transition">FAQ</a></li>
+        <li><a href="#contacto" class="hover:text-[#8d6748] transition">Contacto</a></li>
+      </ul>
+      <!-- Iconos funcionales -->
+      <div class="flex items-center gap-4">
+        <!-- Búsqueda -->
+        <button id="btn-busqueda" class="p-2 rounded-full hover:bg-[#ece3d9] transition" aria-label="Buscar">
+          <span class="lucide lucide-search w-6 h-6"></span>
+        </button>
+        <!-- Carrito -->
+        <button id="btn-carrito" class="relative p-2 rounded-full hover:bg-[#ece3d9] transition" aria-label="Carrito">
+          <span class="lucide lucide-shopping-cart w-6 h-6"></span>
+          <span id="carrito-contador" class="absolute -top-1 -right-1 bg-[#8d6748] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span>
+        </button>
+        <!-- Menú hamburguesa (solo móvil) -->
+        <button id="btn-menu-movil" class="md:hidden p-2 rounded-full hover:bg-[#ece3d9] transition" aria-label="Menú">
+          <span class="lucide lucide-menu w-7 h-7"></span>
+        </button>
+      </div>
+    </nav>
+    <!-- Menú móvil (oculto por defecto) -->
+    <div id="menu-movil" class="fixed inset-0 z-40 bg-[#f8f5f0] flex flex-col items-center justify-center gap-8 text-2xl font-semibold transition-transform duration-300 translate-x-full md:hidden">
+      <button id="cerrar-menu-movil" class="absolute top-4 right-4 p-2 rounded-full hover:bg-[#ece3d9]">
+        <span class="lucide lucide-x w-8 h-8"></span>
+      </button>
+      <a href="#inicio" class="hover:text-[#8d6748] transition" onclick="cerrarMenuMovil()">Inicio</a>
+      <a href="#nosotros" class="hover:text-[#8d6748] transition" onclick="cerrarMenuMovil()">Nosotros</a>
+      <a href="#catalogo" class="hover:text-[#8d6748] transition" onclick="cerrarMenuMovil()">Catálogo</a>
+      <a href="#faq" class="hover:text-[#8d6748] transition" onclick="cerrarMenuMovil()">FAQ</a>
+      <a href="#contacto" class="hover:text-[#8d6748] transition" onclick="cerrarMenuMovil()">Contacto</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (Slider) -->
+  <section id="inicio" class="relative w-full overflow-hidden bg-gradient-to-b from-[#f8f5f0] to-[#e6e1d8]">
+    <div id="slider" class="relative h-[340px] md:h-[420px] lg:h-[500px]">
+      <!-- Slides (se generan vía JS, pero se deja estructura inicial para accesibilidad) -->
+      <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-700 opacity-100 z-10" data-slide="0">
+        <img src="https://placehold.co/900x400/8d6748/fff?text=Jabones+Artesanales" alt="Jabones Artesanales" class="object-cover w-full h-full rounded-xl shadow-lg max-h-[90%]">
+        <div class="absolute left-8 top-1/2 -translate-y-1/2 bg-white/80 p-4 rounded-lg shadow-md max-w-xs md:max-w-md">
+          <h2 class="text-2xl md:text-3xl font-bold text-[#8d6748] mb-2">Jabones Naturales</h2>
+          <p class="text-[#3e3e3e]">Cuida tu piel con ingredientes orgánicos y aromas relajantes.</p>
+        </div>
+      </div>
+      <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-700 opacity-0 z-0" data-slide="1">
+        <img src="https://placehold.co/900x400/6b8e6e/fff?text=Aceites+Esenciales" alt="Aceites Esenciales" class="object-cover w-full h-full rounded-xl shadow-lg max-h-[90%]">
+        <div class="absolute right-8 top-1/2 -translate-y-1/2 bg-white/80 p-4 rounded-lg shadow-md max-w-xs md:max-w-md text-right">
+          <h2 class="text-2xl md:text-3xl font-bold text-[#6b8e6e] mb-2">Aceites Esenciales</h2>
+          <p class="text-[#3e3e3e]">Bienestar y belleza con mezclas puras y artesanales.</p>
+        </div>
+      </div>
+      <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-700 opacity-0 z-0" data-slide="2">
+        <img src="https://placehold.co/900x400/bfa5a0/fff?text=Cremas+y+Exfoliantes" alt="Cremas y Exfoliantes" class="object-cover w-full h-full rounded-xl shadow-lg max-h-[90%]">
+        <div class="absolute left-8 bottom-8 bg-white/80 p-4 rounded-lg shadow-md max-w-xs md:max-w-md">
+          <h2 class="text-2xl md:text-3xl font-bold text-[#bfa5a0] mb-2">Cremas & Exfoliantes</h2>
+          <p class="text-[#3e3e3e]">Hidrata y renueva tu piel con productos hechos a mano.</p>
+        </div>
+      </div>
+      <!-- Controles de slider (opcional, solo para accesibilidad) -->
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+        <button class="w-3 h-3 rounded-full bg-[#8d6748] opacity-80" data-slider-dot="0" aria-label="Slide 1"></button>
+        <button class="w-3 h-3 rounded-full bg-[#6b8e6e] opacity-40" data-slider-dot="1" aria-label="Slide 2"></button>
+        <button class="w-3 h-3 rounded-full bg-[#bfa5a0] opacity-40" data-slider-dot="2" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN IDENTIDAD (Misión, Visión, etc.) -->
+  <section id="nosotros" class="max-w-7xl mx-auto px-4 py-12 md:py-20">
+    <h2 class="text-3xl md:text-4xl font-bold text-center text-[#8d6748] mb-10">Nuestra Esencia</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Misión -->
+      <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center border-t-4 border-[#8d6748]">
+        <span class="lucide lucide-leaf w-10 h-10 text-[#8d6748] mb-2"></span>
+        <h3 class="text-xl font-semibold mb-2">Misión</h3>
+        <p class="text-center text-[#4e4e4e]">Ofrecer productos de belleza artesanales, naturales y de alta calidad que cuiden la piel y el entorno.</p>
+      </div>
+      <!-- Visión -->
+      <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center border-t-4 border-[#6b8e6e]">
+        <span class="lucide lucide-eye w-10 h-10 text-[#6b8e6e] mb-2"></span>
+        <h3 class="text-xl font-semibold mb-2">Visión</h3>
+        <p class="text-center text-[#4e4e4e]">Ser la marca líder en productos de cuidado personal artesanales, reconocida por su compromiso ecológico y social.</p>
+      </div>
+      <!-- ¿Quiénes somos? -->
+      <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center border-t-4 border-[#bfa5a0]">
+        <span class="lucide lucide-users w-10 h-10 text-[#bfa5a0] mb-2"></span>
+        <h3 class="text-xl font-semibold mb-2">¿Quiénes somos?</h3>
+        <p class="text-center text-[#4e4e4e]">Un equipo apasionado por la naturaleza y el bienestar, dedicados a crear productos honestos y artesanales.</p>
+      </div>
+      <!-- Políticas de Calidad -->
+      <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center border-t-4 border-[#6b8e6e]">
+        <span class="lucide lucide-badge-check w-10 h-10 text-[#6b8e6e] mb-2"></span>
+        <h3 class="text-xl font-semibold mb-2">Políticas de Calidad</h3>
+        <p class="text-center text-[#4e4e4e]">Utilizamos ingredientes naturales, procesos responsables y garantizamos la satisfacción de nuestros clientes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <section id="catalogo" class="max-w-7xl mx-auto px-4 py-12 md:py-20">
+    <h2 class="text-3xl md:text-4xl font-bold text-center text-[#8d6748] mb-10">Catálogo de Productos</h2>
+    <div id="productos-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+      <!-- Las tarjetas de productos se generan dinámicamente vía JS -->
+    </div>
+  </section>
+
+  <!-- MODAL DETALLE DE PRODUCTO -->
+  <div id="modal-producto-bg" class="modal-bg fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div id="modal-producto" class="bg-white rounded-xl shadow-2xl max-w-lg w-full mx-4 relative animate-fade-in">
+      <!-- Botón cerrar -->
+      <button id="cerrar-modal-producto" class="absolute top-4 right-4 p-2 rounded-full hover:bg-[#ece3d9]">
+        <span class="lucide lucide-x w-7 h-7"></span>
+      </button>
+      <div class="flex flex-col md:flex-row gap-6 p-6">
+        <!-- Imagen producto -->
+        <img id="modal-producto-img" src="https://placehold.co/220x220/8d6748/fff?text=Producto" alt="Producto" class="w-40 h-40 object-cover rounded-lg shadow-md mx-auto md:mx-0">
+        <!-- Info producto -->
+        <div class="flex-1 flex flex-col">
+          <h3 id="modal-producto-nombre" class="text-2xl font-bold text-[#8d6748] mb-1">Nombre Producto</h3>
+          <div class="flex items-center gap-2 mb-2">
+            <span id="modal-producto-precio" class="text-lg font-semibold text-[#6b8e6e]">$0.00</span>
+            <span id="modal-producto-estrellas" class="flex gap-1"></span>
+          </div>
+          <p id="modal-producto-descripcion" class="text-[#4e4e4e] mb-4">Descripción del producto...</p>
+          <!-- Tabs -->
+          <div>
+            <div class="flex gap-2 mb-2">
+              <button class="tab-btn px-3 py-1 rounded-t bg-[#ece3d9] text-[#8d6748] font-semibold" data-tab="ingredientes">Ingredientes</button>
+              <button class="tab-btn px-3 py-1 rounded-t bg-[#ece3d9] text-[#8d6748] font-semibold" data-tab="beneficios">Beneficios</button>
+              <button class="tab-btn px-3 py-1 rounded-t bg-[#ece3d9] text-[#8d6748] font-semibold" data-tab="uso">Modo de Uso</button>
+            </div>
+            <div id="modal-producto-tabs" class="bg-[#f8f5f0] rounded-b p-3 text-sm">
+              <!-- Contenido de tabs generado vía JS -->
+            </div>
+          </div>
+          <!-- Botones acción -->
+          <div class="flex gap-3 mt-5">
+            <button id="modal-agregar-carrito" class="flex-1 bg-[#8d6748] text-white font-bold py-2 rounded hover:bg-[#6b8e6e] transition flex items-center justify-center gap-2">
+              <span class="lucide lucide-shopping-cart w-5 h-5"></span> Agregar al Carrito
+            </button>
+            <a id="modal-whatsapp" href="#" target="_blank" class="flex-1 bg-[#25d366] text-white font-bold py-2 rounded hover:bg-[#128c7e] transition flex items-center justify-center gap-2">
+              <span class="lucide lucide-message-circle w-5 h-5"></span> WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRITO DE COMPRAS (MODAL/SLIDE-OVER) -->
+  <div id="carrito-bg" class="modal-bg fixed inset-0 z-50 hidden">
+    <aside id="carrito-modal" class="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col transition-transform duration-300 translate-x-full md:rounded-l-xl md:w-[400px]">
+      <!-- Header carrito -->
+      <div class="flex items-center justify-between p-5 border-b">
+        <h3 class="text-xl font-bold text-[#8d6748]">Carrito de Compras</h3>
+        <button id="cerrar-carrito" class="p-2 rounded-full hover:bg-[#ece3d9]">
+          <span class="lucide lucide-x w-7 h-7"></span>
+        </button>
+      </div>
+      <!-- Lista de productos -->
+      <div id="carrito-lista" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Productos agregados se generan vía JS -->
+        <p class="text-center text-[#bfa5a0]" id="carrito-vacio">Tu carrito está vacío.</p>
+      </div>
+      <!-- Resumen y acciones -->
+      <div class="border-t p-5 bg-[#f8f5f0]">
+        <div class="flex justify-between mb-2">
+          <span>Subtotal</span>
+          <span id="carrito-subtotal" class="font-semibold">$0.00</span>
+        </div>
+        <div class="flex justify-between mb-2">
+          <span>Envío</span>
+          <span id="carrito-envio" class="font-semibold">$49.00</span>
+        </div>
+        <div class="flex justify-between text-lg font-bold mb-4">
+          <span>Total</span>
+          <span id="carrito-total">$0.00</span>
+        </div>
+        <button id="carrito-pagar" class="w-full bg-[#8d6748] text-white font-bold py-3 rounded hover:bg-[#6b8e6e] transition flex items-center justify-center gap-2">
+          <span class="lucide lucide-credit-card w-5 h-5"></span> Proceder al Pago
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- UBICACIÓN (MAPA) -->
+  <section id="ubicacion" class="max-w-7xl mx-auto px-4 py-12 md:py-20">
+    <h2 class="text-3xl md:text-4xl font-bold text-center text-[#8d6748] mb-8">¿Dónde nos encuentras?</h2>
+    <div class="flex flex-col md:flex-row items-center gap-8">
+      <img src="https://placehold.co/400x250/6b8e6e/fff?text=Mapa+Simulado" alt="Mapa de ubicación" class="rounded-xl shadow-lg w-full md:w-1/2 object-cover">
+      <div class="flex-1 text-center md:text-left">
+        <h3 class="text-xl font-semibold mb-2 text-[#6b8e6e]">Dirección</h3>
+        <p class="text-[#4e4e4e] mb-2">Calle de la Belleza 123, Col. Orgánica, Ciudad Natural, México</p>
+        <p class="text-[#bfa5a0]">¡Visítanos o haz tu pedido en línea!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (Acordeón) -->
+  <section id="faq" class="max-w-3xl mx-auto px-4 py-12 md:py-20">
+    <h2 class="text-3xl md:text-4xl font-bold text-center text-[#8d6748] mb-8">Preguntas Frecuentes</h2>
+    <div id="faq-acordeon" class="space-y-4">
+      <!-- Pregunta 1 -->
+      <div class="border rounded-lg bg-white shadow">
+        <button class="w-full flex justify-between items-center px-5 py-4 text-left text-lg font-semibold text-[#6b8e6e] faq-toggle">
+          ¿Los productos son 100% naturales?
+          <span class="lucide lucide-chevron-down w-6 h-6 transition-transform"></span>
+        </button>
+        <div class="faq-content px-5 pb-4 text-[#4e4e4e] hidden">
+          Sí, todos nuestros productos están elaborados con ingredientes naturales y libres de químicos agresivos.
+        </div>
+      </div>
+      <!-- Pregunta 2 -->
+      <div class="border rounded-lg bg-white shadow">
+        <button class="w-full flex justify-between items-center px-5 py-4 text-left text-lg font-semibold text-[#6b8e6e] faq-toggle">
+          ¿Realizan envíos a todo México?
+          <span class="lucide lucide-chevron-down w-6 h-6 transition-transform"></span>
+        </button>
+        <div class="faq-content px-5 pb-4 text-[#4e4e4e] hidden">
+          Sí, enviamos a toda la República Mexicana con paqueterías confiables y seguimiento.
+        </div>
+      </div>
+      <!-- Pregunta 3 -->
+      <div class="border rounded-lg bg-white shadow">
+        <button class="w-full flex justify-between items-center px-5 py-4 text-left text-lg font-semibold text-[#6b8e6e] faq-toggle">
+          ¿Puedo personalizar un pedido para regalo?
+          <span class="lucide lucide-chevron-down w-6 h-6 transition-transform"></span>
+        </button>
+        <div class="faq-content px-5 pb-4 text-[#4e4e4e] hidden">
+          ¡Por supuesto! Contáctanos y te ayudamos a armar un paquete especial para esa persona especial.
+        </div>
+      </div>
+      <!-- Pregunta 4 -->
+      <div class="border rounded-lg bg-white shadow">
+        <button class="w-full flex justify-between items-center px-5 py-4 text-left text-lg font-semibold text-[#6b8e6e] faq-toggle">
+          ¿Qué métodos de pago aceptan?
+          <span class="lucide lucide-chevron-down w-6 h-6 transition-transform"></span>
+        </button>
+        <div class="faq-content px-5 pb-4 text-[#4e4e4e] hidden">
+          Aceptamos tarjetas de crédito, débito, transferencias y pagos en OXXO.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a href="https://wa.me/5215555555555?text=¡Hola!%20Quiero%20más%20información%20sobre%20sus%20productos%20artesanales." target="_blank" rel="noopener" aria-label="WhatsApp"
+    class="fixed z-50 bottom-6 right-6 bg-[#25d366] hover:bg-[#128c7e] text-white rounded-full shadow-lg p-4 flex items-center justify-center transition-all duration-200">
+    <span class="lucide lucide-message-circle w-7 h-7"></span>
+  </a>
+
+  <!-- FORMULARIO DE CONTACTO -->
+  <section id="contacto" class="max-w-2xl mx-auto px-4 py-12 md:py-20">
+    <h2 class="text-3xl md:text-4xl font-bold text-center text-[#8d6748] mb-8">Contáctame</h2>
+    <form id="form-contacto" class="bg-white rounded-xl shadow p-8 flex flex-col gap-6">
+      <div>
+        <label for="contacto-nombre" class="block text-[#6b8e6e] font-semibold mb-1">Nombre</label>
+        <input id="contacto-nombre" name="nombre" type="text" required class="w-full border border-[#ece3d9] rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#8d6748] transition" placeholder="Tu nombre">
+      </div>
+      <div>
+        <label for="contacto-correo" class="block text-[#6b8e6e] font-semibold mb-1">Correo electrónico</label>
+        <input id="contacto-correo" name="correo" type="email" required class="w-full border border-[#ece3d9] rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#8d6748] transition" placeholder="tucorreo@email.com">
+      </div>
+      <div>
+        <label for="contacto-mensaje" class="block text-[#6b8e6e] font-semibold mb-1">Mensaje</label>
+        <textarea id="contacto-mensaje" name="mensaje" required rows="4" class="w-full border border-[#ece3d9] rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#8d6748] transition" placeholder="¿En qué podemos ayudarte?"></textarea>
+      </div>
+      <button type="submit" class="bg-[#8d6748] text-white font-bold py-3 rounded hover:bg-[#6b8e6e] transition flex items-center justify-center gap-2">
+        <span class="lucide lucide-send w-5 h-5"></span> Enviar mensaje
+      </button>
+      <div id="contacto-exito" class="hidden mt-2 text-green-600 font-semibold text-center">
+        ¡Mensaje enviado exitosamente! Nos pondremos en contacto pronto.
+      </div>
+    </form>
+  </section>
+
+ 
+  <footer class="bg-[#ece3d9] mt-auto">
+    <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-[#8d6748] font-bold text-lg">
+        <span class="lucide lucide-leaf w-6 h-6"></span>
+        Fitbliss
+      </div>
+      <div class="flex gap-4">
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="text-[#8d6748] hover:text-[#6b8e6e] transition">
+          <span class="lucide lucide-facebook w-6 h-6"></span>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#8d6748] hover:text-[#bfa5a0] transition">
+          <span class="lucide lucide-instagram w-6 h-6"></span>
+        </a>
+        <a href="https://wa.me/5215555555555" target="_blank" rel="noopener" aria-label="WhatsApp" class="text-[#8d6748] hover:text-[#25d366] transition">
+          <span class="lucide lucide-message-circle w-6 h-6"></span>
+        </a>
+      </div>
+      <div class="text-[#bfa5a0] text-sm text-center md:text-right">
+        &copy; <span id="footer-year"></span> Fitbliss. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+   
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+     
+      lucide.createIcons({ icons: { Leaf: lucide.icons.Leaf } });
+      document.getElementById("logo-icon").innerHTML = lucide.icons.Leaf.toSvg();
+      
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+    });
+
+
+    let slideActual = 0;
+    const slides = document.querySelectorAll('#slider [data-slide]');
+    const dots = document.querySelectorAll('[data-slider-dot]');
+    function mostrarSlide(idx) {
+      slides.forEach((slide, i) => {
+        if (i === idx) {
+          slide.classList.remove("hidden");
+          slide.classList.add("flex");
+          slide.style.opacity = "1";
+          slide.style.zIndex = "10";
+        } else {
+          slide.classList.remove("flex");
+          slide.classList.add("hidden");
+          slide.style.opacity = "0";
+          slide.style.zIndex = "0";
+        }
+      });
+      dots.forEach((dot, i) => {
+        dot.style.opacity = i === idx ? "0.8" : "0.4";
+      });
+      slideActual = idx;
+    }
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => mostrarSlide(i));
+    });
+    setInterval(() => mostrarSlide((slideActual + 1) % slides.length), 5000);
+
+    // --- Productos de ejemplo ---
+    const productos = [
+      // 20 productos de ejemplo
+      {
+        nombre: "Jabón de Lavanda",
+        precio: 89,
+        estrellas: 5,
+        imagen: "https://placehold.co/300x300/bfa5a0/fff?text=Jabón+Lavanda",
+        descripcion: "Relajante jabón artesanal con aceite esencial de lavanda.",
+        ingredientes: "Aceite de oliva, lavanda, glicerina vegetal.",
+        beneficios: "Relaja, hidrata y suaviza la piel.",
+        uso: "Aplicar sobre la piel húmeda y enjuagar."
+      },
+      {
+        nombre: "Jabón de Miel y Avena",
+        precio: 79,
+        estrellas: 4,
+        imagen: "https://placehold.co/300x300/8d6748/fff?text=Jabón+Miel+Avena",
+        descripcion: "Jabón nutritivo con miel pura y avena exfoliante.",
+        ingredientes: "Miel, avena, aceite de coco.",
+        beneficios: "Nutre, exfolia y suaviza.",
+        uso: "Masajear suavemente y enjuagar."
+      },
+      {
+        nombre: "Aceite Esencial de Eucalipto",
+        precio: 120,
+        estrellas: 5,
+        imagen: "https://placehold.co/300x300/6b8e6e/fff?text=Aceite+Eucalipto",
+        descripcion: "Aceite esencial puro para aromaterapia y masajes.",
+        ingredientes: "Aceite esencial de eucalipto.",
+        beneficios: "Despeja vías respiratorias y relaja.",
+        uso: "Usar en difusor o diluir para masajes."
+      },
+      {
+        nombre: "Crema Corporal de Karité",
+        precio: 150,
+        estrellas: 5,
+        imagen: "https://placehold.co/300x300/bfa5a0/fff?text=Crema+Karité",
+        descripcion: "Crema hidratante profunda con manteca de karité.",
+        ingredientes: "Manteca de karité, aceite de almendras.",
+        beneficios: "Hidrata y regenera la piel seca.",
+        uso: "Aplicar diariamente sobre la piel limpia."
+      },
+      {
+        nombre: "Exfoliante de Café",
+        precio: 99,
+        estrellas: 4,
+        imagen: "https://placehold.co/300x300/8d6748/fff?text=Exfoliante+Café",
+        descripcion: "Exfoliante natural con café molido y aceites esenciales.",
+        ingredientes: "Café, aceite de coco, azúcar.",
+        beneficios: "Elimina células muertas y activa la circulación.",
+        uso: "Masajear en círculos y enjuagar."
+      },
+      {
+        nombre: "Jabón de Rosas",
+        precio: 95,
+        estrellas: 5,
+        imagen: "https://placehold.co/300x300/bfa5a0/fff?text=Jabón+Rosas",
+        descripcion: "Jabón delicado con pétalos y esencia de rosas.",
+        ingredientes: "Aceite de oliva, pétalos de rosa.",
+        beneficios: "Aporta suavidad y aroma floral.",
+        uso: "Usar en baño diario."
+      },
+      {
+        nombre: "Aceite de Almendras",
+        precio: 110,
+        estrellas: 4,
+        imagen: "https://placehold.co/300x300/6b8e6e/fff?text=Aceite+Almendras",
+        descripcion: "Aceite puro para masajes y cuidado de la piel.",
+        ingredientes: "Aceite de almendras dulces.",
+        beneficios: "Hidrata y mejora la elasticidad.",
+        uso: "Aplicar con masajes suaves."
+      },
+      {
+        nombre: "Crema Facial de Aloe",
+        precio: 130,
+        estrellas: 5,
+        imagen: "https://placehold.co/300x300/8d6748/fff?text=Crema+Aloe",
+        descripcion: "Crema ligera con extracto de aloe vera.",
+        ingredientes: "Aloe vera, aceite de jojoba.",
+        beneficios: "Refresca y calma la piel.",
+        uso: "Aplicar en rostro limpio."
+      },
+      {
+        nombre: "Jabón de Carbón Activado",
+        precio: 99,
+        estrellas: 4,
+        imagen: "https://placehold.co/300x300/bfa5a0/fff?text=Jabón+Carbón",
+        descripcion: "Limpieza profunda con carbón activado.",
+        ingredientes: "Carbón activado, aceite de coco.",
+        beneficios: "Desintoxica y limpia poros.",
+        uso: "Usar 2-3 veces por semana."
+      },
+      {
+        nombre: "Exfoliante de Azúcar y Limón",
+        precio: 89,
+        estrellas: 4,
+        imagen: "https://placehold.co/300x300/6b8e6e/fff?text=Exfoliante+Limón",
+        descripcion: "Exfoliante refrescante con azúcar y limón.",
+        ingredientes: "Azúcar, jugo de limón.",
+        beneficios: "Renueva y da brillo a la piel.",
+        uso: "Masajear y enjuagar."
+      },
+      {
+        nombre: "Jabón de Coco",
+        precio: 85,
+        estrellas: 5,
+        imagen: "https://placehold.co/300x300/8d6748/fff?text=Jabón+Coco",
+        descripcion: "Jabón suave con aroma tropical.",
+        ingredientes: "Aceite de coco, glicerina.",
+        beneficios: "Hidrata y suaviza.",
+        uso: "Uso diario."
+      },
+      {
+        nombre: "Aceite Esencial de Lavanda",
+        precio: 125,
+        estrellas: 5,
+        imagen: "https://placehold.co/300x300/bfa5a0/fff?text=Aceite+Lavanda",
+        descripcion: "Aceite esencial relajante para aromaterapia.",
+        ingredientes: "Aceite esencial de lavanda.",
+        beneficios: "Relaja y ayuda a dormir.",
+        uso: "Difusor o masajes."
+      },
+      {
+        nombre: "Crema de Manos de Caléndula",
+        precio: 75,
+        estrellas: 4,
+        imagen: "https://placehold.co/300x300/6b8e6e/fff?text=Crema+Caléndula",
+        descripcion: "Crema reparadora para manos secas.",
+        ingredientes: "Caléndula, manteca de karité.",
+        beneficios: "Repara y suaviza.",
+        uso: "Aplicar varias veces al día."
+      },
+      {
+        nombre: "Jabón de Menta",
+        precio: 90,
+        estrellas: 4,
+        imagen: "https://placehold.co/300x300/8d6748/fff?text=Jabón+Menta",
+        descripcion: "Jabón refrescante con aceite de menta.",
+        ingredientes: "Aceite de menta, glicerina.",
+        beneficios: "Refresca y limpia.",
+        uso: "Uso diario."
+      },
+      {
+        nombre: "Exfoliante de Semillas de Uva",
+        precio: 105,
+        estrellas: 5,
+        imagen: "https://placehold.co/300x300/bfa5a0/fff?text=Exfoliante+Uva",
+        descripcion: "Exfoliante antioxidante con semillas de uva.",
+        ingredientes: "Semillas de uva, aceite de oliva.",
+        beneficios: "Protege y renueva la piel.",
+        uso: "Usar 1-2 veces por semana."
+      },
+      {
+        nombre: "Jabón de Canela y Naranja",
+        precio: 92,
+        estrellas: 4,
+        imagen: "https://placehold.co/300x300/6b8e6e/fff?text=Jabón+Canela+Naranja",
+        descripcion: "Jabón aromático con aceites esenciales.",
+        ingredientes: "Canela, naranja, aceite de coco.",
+        beneficios: "Aromaterapia y limpieza.",
+        uso: "Uso diario."
+      },
+      {
+        nombre: "Aceite Esencial de Romero",
+        precio: 115,
+        estrellas: 4,
+        imagen: "https://placehold.co/300x300/8d6748/fff?text=Aceite+Romero",
+        descripcion: "Aceite esencial estimulante y revitalizante.",
+        ingredientes: "Aceite esencial de romero.",
+        beneficios: "Estimula y fortalece.",
+        uso: "Difusor o masajes."
+      },
+      {
+        nombre: "Crema Corporal de Coco",
+        precio: 140,
+        estrellas: 5,
+        imagen: "https://placehold.co/300x300/bfa5a0/fff?text=Crema+Coco",
+        descripcion: "Crema hidratante con aroma tropical.",
+        ingredientes: "Aceite de coco, manteca de karité.",
+        beneficios: "Hidrata y suaviza.",
+        uso: "Aplicar después del baño."
+      },
+      {
+        nombre: "Jabón de Arcilla Verde",
+        precio: 98,
+        estrellas: 4,
+        imagen: "https://placehold.co/300x300/6b8e6e/fff?text=Jabón+Arcilla+Verde",
+        descripcion: "Jabón purificante para piel grasa.",
+        ingredientes: "Arcilla verde, aceite de oliva.",
+        beneficios: "Limpia y regula el sebo.",
+        uso: "Usar 2-3 veces por semana."
+      },
+      {
+        nombre: "Exfoliante de Miel y Azúcar",
+        precio: 102,
+        estrellas: 5,
+        imagen: "https://placehold.co/300x300/8d6748/fff?text=Exfoliante+Miel",
+        descripcion: "Exfoliante suave y nutritivo.",
+        ingredientes: "Miel, azúcar, aceite de almendras.",
+        beneficios: "Nutre y elimina impurezas.",
+        uso: "Masajear y enjuagar."
+      }
+    ];
+
+   
+    const grid = document.getElementById("productos-grid");
+    productos.forEach((prod, idx) => {
+      const card = document.createElement("div");
+      card.className = "bg-white rounded-xl shadow p-4 flex flex-col items-center border-t-4 border-[#ece3d9] hover:shadow-lg transition cursor-pointer";
+      card.innerHTML = `
+        <img src="${prod.imagen}" alt="${prod.nombre}" class="w-32 h-32 object-cover rounded-lg mb-3 shadow">
+        <h3 class="text-lg font-bold text-[#8d6748] mb-1">${prod.nombre}</h3>
+        <div class="flex items-center gap-1 mb-1" data-estrellas="${prod.estrellas}">
+          ${'<span class="lucide lucide-star w-5 h-5 text-yellow-400"></span>'.repeat(prod.estrellas)}
+          ${'<span class="lucide lucide-star w-5 h-5 text-[#ece3d9]"></span>'.repeat(5 - prod.estrellas)}
+        </div>
+        <span class="text-[#6b8e6e] font-semibold mb-2">$${prod.precio}.00</span>
+        <button class="bg-[#8d6748] text-white font-bold py-2 px-4 rounded hover:bg-[#6b8e6e] transition flex items-center gap-2 add-carrito">
+          <span class="lucide lucide-shopping-cart w-5 h-5"></span> Agregar al Carrito
+        </button>
+      `;
+      // Click en tarjeta: abrir modal producto
+      card.addEventListener("click", e => {
+        if (!e.target.classList.contains("add-carrito")) abrirModalProducto(idx);
+      });
+      // Click en botón agregar al carrito
+      card.querySelector(".add-carrito").addEventListener("click", e => {
+        e.stopPropagation();
+        agregarAlCarrito(idx);
+      });
+      grid.appendChild(card);
+    });
+    lucide.createIcons();
+
+    
+    const modalBg = document.getElementById("modal-producto-bg");
+    const modal = document.getElementById("modal-producto");
+    let productoActual = null;
+    function abrirModalProducto(idx) {
+      productoActual = productos[idx];
+      document.getElementById("modal-producto-img").src = productoActual.imagen;
+      document.getElementById("modal-producto-nombre").textContent = productoActual.nombre;
+      document.getElementById("modal-producto-precio").textContent = `$${productoActual.precio}.00`;
+      // Estrellas
+      const estrellas = document.getElementById("modal-producto-estrellas");
+      estrellas.innerHTML = "";
+      for (let i = 0; i < 5; i++) {
+        const star = document.createElement("span");
+        star.className = "lucide lucide-star w-5 h-5";
+        star.style.color = i < productoActual.estrellas ? "#facc15" : "#ece3d9";
+        estrellas.appendChild(star);
+      }
+      
+      document.getElementById("modal-producto-descripcion").textContent = productoActual.descripcion;
+    
+      mostrarTab("ingredientes");
+      modalBg.classList.remove("hidden");
+      document.body.classList.add("modal-open");
+      lucide.createIcons();
+    }
+    document.getElementById("cerrar-modal-producto").onclick = () => {
+      modalBg.classList.add("hidden");
+      document.body.classList.remove("modal-open");
+    };
+   
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => mostrarTab(btn.dataset.tab);
+    });
+    function mostrarTab(tab) {
+      if (!productoActual) return;
+      const tabs = {
+        ingredientes: productoActual.ingredientes,
+        beneficios: productoActual.beneficios,
+        uso: productoActual.uso
+      };
+      document.getElementById("modal-producto-tabs").textContent = tabs[tab];
+    }
+   
+    document.getElementById("modal-whatsapp").onclick = function() {
+      if (!productoActual) return;
+      this.href = `https://wa.me/5215555555555?text=¡Hola!%20Quiero%20más%20información%20sobre%20el%20producto%20${encodeURIComponent(productoActual.nombre)}.`;
+    };
+
+    document.getElementById("modal-agregar-carrito").onclick = () => {
+      if (productoActual) agregarAlCarrito(productos.indexOf(productoActual));
+    };
+
+    
+    let carrito = [];
+    function agregarAlCarrito(idx) {
+      const prod = productos[idx];
+      const existente = carrito.find(p => p.nombre === prod.nombre);
+      if (existente) {
+        existente.cantidad++;
+      } else {
+        carrito.push({ ...prod, cantidad: 1 });
+      }
+      actualizarCarritoUI();
+      actualizarContadorCarrito();
+    }
+    function actualizarContadorCarrito() {
+      document.getElementById("carrito-contador").textContent = carrito.reduce((a, p) => a + p.cantidad, 0);
+    }
+    // Abrir/cerrar carrito
+    document.getElementById("btn-carrito").onclick = () => abrirCarrito();
+    document.getElementById("cerrar-carrito").onclick = () => cerrarCarrito();
+    function abrirCarrito() {
+      document.getElementById("carrito-bg").classList.remove("hidden");
+      document.getElementById("carrito-modal").style.transform = "translateX(0)";
+      document.body.classList.add("modal-open");
+      renderCarrito();
+    }
+    function cerrarCarrito() {
+      document.getElementById("carrito-bg").classList.add("hidden");
+      document.getElementById("carrito-modal").style.transform = "translateX(100%)";
+      document.body.classList.remove("modal-open");
+    }
+    // Renderizar productos en carrito
+    function renderCarrito() {
+      const lista = document.getElementById("carrito-lista");
+      lista.innerHTML = "";
+      if (carrito.length === 0) {
+        document.getElementById("carrito-vacio").style.display = "";
+      } else {
+        document.getElementById("carrito-vacio").style.display = "none";
+        carrito.forEach((prod, idx) => {
+          const item = document.createElement("div");
+          item.className = "flex items-center gap-3 bg-[#f8f5f0] rounded-lg p-3";
+          item.innerHTML = `
+            <img src="${prod.imagen}" alt="${prod.nombre}" class="w-14 h-14 object-cover rounded shadow">
+            <div class="flex-1">
+              <div class="font-bold text-[#8d6748]">${prod.nombre}</div>
+              <div class="text-sm text-[#6b8e6e]">x${prod.cantidad} · $${prod.precio}.00</div>
+            </div>
+            <button class="text-[#bfa5a0] hover:text-red-500 transition quitar-prod" aria-label="Quitar">
+              <span class="lucide lucide-trash-2 w-5 h-5"></span>
+            </button>
+          `;
+          item.querySelector(".quitar-prod").onclick = () => {
+            if (prod.cantidad > 1) {
+              prod.cantidad--;
+            } else {
+              carrito.splice(idx, 1);
+            }
+            actualizarCarritoUI();
+            actualizarContadorCarrito();
+          };
+          lista.appendChild(item);
+        });
+      }
+      lucide.createIcons();
+    }
+  
+    function actualizarCarritoUI() {
+      renderCarrito();
+      const subtotal = carrito.reduce((a, p) => a + p.precio * p.cantidad, 0);
+      document.getElementById("carrito-subtotal").textContent = `$${subtotal}.00`;
+      const envio = carrito.length > 0 ? 49 : 0;
+      document.getElementById("carrito-envio").textContent = `$${envio}.00`;
+      document.getElementById("carrito-total").textContent = `$${subtotal + envio}.00`;
+    }
+
+    document.getElementById("carrito-pagar").onclick = () => {
+      alert("¡Gracias por tu compra! (Simulación)");
+      carrito = [];
+      actualizarCarritoUI();
+      actualizarContadorCarrito();
+      cerrarCarrito();
+    };
+
+    const menuMovil = document.getElementById("menu-movil");
+    document.getElementById("btn-menu-movil").onclick = () => {
+      menuMovil.classList.remove("translate-x-full");
+      document.body.classList.add("modal-open");
+    };
+    document.getElementById("cerrar-menu-movil").onclick = cerrarMenuMovil;
+    function cerrarMenuMovil() {
+      menuMovil.classList.add("translate-x-full");
+      document.body.classList.remove("modal-open");
+    }
+
+    document.querySelectorAll(".faq-toggle").forEach(btn => {
+      btn.onclick = function() {
+        const content = this.parentElement.querySelector(".faq-content");
+        const icon = this.querySelector(".lucide-chevron-down");
+        if (content.classList.contains("hidden")) {
+          document.querySelectorAll(".faq-content").forEach(c => c.classList.add("hidden"));
+          document.querySelectorAll(".faq-toggle .lucide-chevron-down").forEach(i => i.style.transform = "");
+          content.classList.remove("hidden");
+          icon.style.transform = "rotate(180deg)";
+        } else {
+          content.classList.add("hidden");
+          icon.style.transform = "";
+        }
+      };
+    });
+
+    document.getElementById("form-contacto").onsubmit = function(e) {
+      e.preventDefault();
+      document.getElementById("contacto-exito").classList.remove("hidden");
+      setTimeout(() => {
+        document.getElementById("contacto-exito").classList.add("hidden");
+        this.reset();
+      }, 2500);
+    };
+
+    // --- Búsqueda (simulada) ---
+    document.getElementById("btn-busqueda").onclick = () => {
+      alert("Función de búsqueda simulada. (No implementada en prototipo)");
+    };
+  </script>
+</body>
+</html>
